@@ -8,6 +8,7 @@ export type BlogPost = {
   slug: string;
   title: string;
   date: string;
+  readTime: string;
   summary: string;
   blocks: Block[];
 };
@@ -15,144 +16,182 @@ export type BlogPost = {
 export const blogPosts: BlogPost[] = [
   {
     slug: "ddd-ubiquitous-language-value-objects",
-    title: "DDD basics: Ubiquitous Language and Value Objects",
-    date: "2026-12-12",
+    title: "Understanding DDD: Ubiquitous Language and Value Objects",
+    date: "2026-11-11",
+    readTime: "5 min read",
     summary:
-      "Two of the first Domain-Driven Design ideas I’m learning: speaking the business’s language in code, and modeling small concepts as immutable objects.",
+      "Two DDD concepts I'm learning: using the business language in code and creating objects that represent real concepts.",
     blocks: [
       {
         type: "p",
-        text: "I’ve been reading about Domain-Driven Design (DDD), the approach Eric Evans described in his 2003 book. The core idea is that the most important part of a system is the business domain, so the code should model that domain as closely as possible. These are the two ideas I found most useful to start with.",
+        text: "I've recently started studying Domain-Driven Design (DDD), especially through Eric Evans' book. It's an interesting way of thinking about software: instead of focusing only on code and technical details, we try to understand the business and represent its rules in the code. Two concepts caught my attention so far."
       },
-
-      { type: "h2", text: "Ubiquitous Language" },
       {
-        type: "p",
-        text: "The ubiquitous language is a shared vocabulary used by developers and domain experts alike: in meetings, documents, tests and in the code itself. If the business says “approve an order”, the code should not say `setStatus(3)`.",
+        type: "h2",
+        text: "Ubiquitous Language"
       },
       {
         type: "p",
-        text: "Without it, everyone translates in their heads. The expert says one thing, the developer maps it to another name, and small misunderstandings turn into bugs. With it, a conversation with an expert can be checked directly against the code. Here is the same operation before and after:",
+        text: "The idea is pretty simple: developers and business people should speak the same language. The names we use in conversations should also make sense in our code."
+      },
+      {
+        type: "p",
+        text: "For example, if the business talks about approving an order, why should our code have a method called process() that changes some status number? Something like approve() is much easier to understand."
       },
       {
         type: "code",
-        code: `// before
-public void process(Long id, int type) {
-    Order order = repo.find(id);
-    order.setStatus(type == 1 ? 3 : 4);
-}
+        code: `// Before
+  public void process(Long id, int type) {
+      Order order = repo.find(id);
+      order.setStatus(type == 1 ? 3 : 4);
+  }
 
-// after
-public void approve(OrderId id) {
-    Order order = orders.findById(id);
-    order.approve();
-}`,
-      },
-      { type: "p", text: "Some practical habits that help:" },
-      {
-        type: "list",
-        items: [
-          "Use the business’s words for classes, methods and variables.",
-          "When a word is ambiguous, ask and agree on one meaning.",
-          "Rename things in the code when the language evolves.",
-          "Keep the language in tests and documentation too, not only in code.",
-        ],
+  // After
+  public void approve(OrderId id) {
+      Order order = orders.findById(id);
+      order.approve();
+  }`
       },
       {
         type: "p",
-        text: "One caveat: a language only holds inside a boundary. “Customer” can mean different things in Sales and in Billing, and DDD handles that with bounded contexts. That is a topic for another post.",
-      },
-
-      { type: "h2", text: "Value Objects" },
-      {
-        type: "p",
-        text: "A value object is defined by its values, not by an identity. Two R$ 10.00 bills are interchangeable, and nobody cares which one they hold. An entity is different: a customer with id 42 is still the same customer after changing their name. Value objects usually have these traits:",
+        text: "Small naming decisions can make a big difference. When reading the code, I shouldn't need to guess what a method does."
       },
       {
-        type: "list",
-        items: [
-          "Immutable: it never changes after creation, and operations return a new object.",
-          "Equality by value: two objects with the same values are equal.",
-          "Self-validating: it can’t be created in an invalid state.",
-          "Behavior included: the rules about the concept live inside it, not scattered across services.",
-        ],
+        type: "h2",
+        text: "Value Objects"
       },
       {
         type: "p",
-        text: "Take my stock analysis API as an example. A ticker like PETR4 is usually a plain `String`. As a value object it becomes:",
+        text: "Another concept I found interesting is Value Objects. These are objects that are defined by their values, not by an ID."
+      },
+      {
+        type: "p",
+        text: "Think about money. Two objects representing R$ 10.00 are basically the same thing. We don't really care about giving each one a unique ID. What matters is the value itself."
+      },
+      {
+        type: "p",
+        text: "Value Objects are usually immutable, meaning their values don't change after creation. They can also contain their own validation and business rules."
+      },
+      {
+        type: "p",
+        text: "For example, instead of passing a simple String around to represent a stock ticker, we could create a specific type:"
       },
       {
         type: "code",
         code: `public record Ticker(String value) {
-    public Ticker {
-        if (value == null) {
-            throw new IllegalArgumentException("Ticker is required");
-        }
-        value = value.trim().toUpperCase();
-        if (!value.matches("[A-Z]{4}[0-9]{1,2}")) {
-            throw new IllegalArgumentException("Invalid ticker: " + value);
-        }
-    }
-}`,
+      public Ticker {
+          if (value == null || value.isBlank()) {
+              throw new IllegalArgumentException(
+                  "Ticker is required"
+              );
+          }
+
+          value = value.trim().toUpperCase();
+      }
+  }`
       },
       {
         type: "p",
-        text: "Money is another classic. Note that `BigDecimal` equality depends on scale (10.0 is not equal to 10.00), so I normalize it in the constructor:",
+        text: "Now the Ticker object is responsible for its own basic validation. We don't need to repeat the same checks in different parts of the application."
       },
       {
-        type: "code",
-        code: `public record Money(BigDecimal amount, String currency) {
-    public Money {
-        Objects.requireNonNull(amount);
-        Objects.requireNonNull(currency);
-        amount = amount.setScale(2, RoundingMode.HALF_EVEN);
-    }
-
-    public Money plus(Money other) {
-        if (!currency.equals(other.currency)) {
-            throw new IllegalArgumentException("Currency mismatch");
-        }
-        return new Money(amount.add(other.amount), currency);
-    }
-}`,
-      },
-      { type: "p", text: "Now compare the method signatures:" },
-      {
-        type: "code",
-        code: `// before
-AnalysisResult analyze(String ticker, BigDecimal price, String currency)
-
-// after
-AnalysisResult analyze(Ticker ticker, Money price)`,
+        type: "h2",
+        text: "What I'm taking away"
       },
       {
         type: "p",
-        text: "The compiler no longer lets me swap two strings by accident, validation lives in one place, and the signature reads like the business language.",
-      },
-
-      { type: "h2", text: "Putting them together" },
-      {
-        type: "p",
-        text: "Value objects are one of the easiest ways to bring the ubiquitous language into code. If the business talks about a “risk rating”, there should be a `RiskRating` type, not a `String` that happens to contain “HIGH”. The vocabulary shows up in the types, and the rules travel with it.",
+        text: "I'm still at the beginning of my DDD studies, but one thing is already clear to me: good code is not just about making things work. It's also about making the business rules easier to understand."
       },
       {
         type: "p",
-        text: "With JPA and Hibernate, value objects can usually be stored with `@Embeddable`, so adopting them doesn’t mean redesigning your database.",
+        text: "I'm looking forward to learning more about entities, aggregates and bounded contexts. There's still a lot to explore!"
+      }
+    ]
+  },
+  {
+    slug: "finished-kubernetes-training",
+    title: "What I learned from my Kubernetes training",
+    date: "2026-09-10",
+    readTime: "4 min read",
+    summary:
+      "Some things I learned about Docker, Kubernetes and how to manage containerized applications.",
+    blocks: [
+      {
+        type: "p",
+        text: "I recently completed a Kubernetes training program at Ambiente Livre, together with my team at Grupo Fertipar. Before that, I already had some experience with Docker, but I wanted to understand better what happens when we need to run and manage several containers."
       },
-
-      { type: "h2", text: "What I’m taking away" },
+      {
+        type: "h2",
+        text: "So, what is Kubernetes?"
+      },
+      {
+        type: "p",
+        text: "Imagine you have several applications running in containers. Now imagine having to manage all of them, restart the ones that fail, distribute traffic and increase the number of instances when needed. Doing everything manually would quickly become a headache."
+      },
+      {
+        type: "p",
+        text: "That's where Kubernetes comes in. It helps automate the management of containers and keeps applications running as expected."
+      },
+      {
+        type: "h2",
+        text: "Some important concepts"
+      },
+      {
+        type: "p",
+        text: "During the training, I learned about some of the main Kubernetes resources:"
+      },
       {
         type: "list",
         items: [
-          "Pick one primitive that carries rules (money, email, tax ID) and wrap it in a value object.",
-          "Write down the words the business uses and use them in the code.",
-          "Rename things when the language changes.",
-        ],
+          "Pods: Where our containers run. They are the smallest units in Kubernetes.",
+          "Deployments: Help manage application instances and keep the desired number of Pods running.",
+          "Services: Provide a stable way for applications to communicate with Pods.",
+          "ConfigMaps and Secrets: Store application configuration and sensitive information.",
+          "Namespaces: Help organize resources inside a cluster.",
+          "Volumes: Allow containers to use storage.",
+        ]
+      },
+      {
+        type: "h2",
+        text: "One thing I found interesting"
       },
       {
         type: "p",
-        text: "I’m still learning DDD, so if you spot something wrong or have tips, I’d love to hear them. Next on my list: entities, aggregates and bounded contexts.",
+        text: "Kubernetes can automatically replace a Pod when something goes wrong. We don't have to log into a server and restart everything manually."
       },
-    ],
+      {
+        type: "p",
+        text: "We basically tell Kubernetes how many instances we want, and it tries to keep that number running. If one disappears, it works to bring another one up. Pretty useful, right?"
+      },
+      {
+        type: "h2",
+        text: "Docker vs. Kubernetes"
+      },
+      {
+        type: "p",
+        text: "I also think it's important to understand that Docker and Kubernetes are not competitors. They solve different problems."
+      },
+      {
+        type: "p",
+        text: "Docker is commonly used to package an application and its dependencies into a container image. Kubernetes manages and orchestrates containers across a cluster."
+      },
+      {
+        type: "p",
+        text: "For example, we can package a Java Spring Boot application into a Docker image and use Kubernetes to manage its deployment, replicas and communication with other services."
+      },
+      {
+        type: "h2",
+        text: "What I'm taking away"
+      },
+      {
+        type: "p",
+        text: "The training helped me see that developing an application is only part of the job. Understanding how it runs, how it scales and what happens when something fails is important too."
+      },
+      {
+        type: "p",
+        text: "I'm still learning and have a lot to practice, but now Kubernetes makes much more sense to me."
+      }
+    ]
   },
+
 ];

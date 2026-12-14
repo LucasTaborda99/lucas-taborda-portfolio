@@ -43,9 +43,22 @@ export default async function BlogPost({ params }: Props) {
       </Link>
 
       <article className="mt-8">
-        <time className="text-sm text-muted-foreground" dateTime={post.date}>
-          {new Date(post.date).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })}
-        </time>
+        <div className="flex items-center gap-3">
+          <span className="text-sm text-muted-foreground">
+            {post.readTime}
+          </span>
+
+          <span className="text-sm text-muted-foreground">·</span>
+
+          <time className="text-sm text-muted-foreground" dateTime={post.date}>
+            {new Date(post.date).toLocaleDateString("en-US", {
+              year: "numeric",
+              month: "long",
+              day: "numeric",
+              timeZone: "UTC",
+            })}
+          </time>
+        </div>
         <h1 className="mt-2 font-[family-name:var(--font-display)] text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
           {post.title}
         </h1>

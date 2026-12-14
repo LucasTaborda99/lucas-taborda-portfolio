@@ -1,10 +1,9 @@
-// Edit this file only: all site content lives here.
+
 export const profile = {
   name: "Lucas Taborda",
   photo: "/me.jpg",
   role: "Software Developer",
-  bio: "I build websites and applications, love learning new technologies and care about writing clean code. Based in Curitiba, Brazil.",
-  learning: "Currently learning: Kubernetes, AI and data science",
+  bio: "Focused on Java, Spring Boot, microservices and backend development. Interested in software architecture, distributed systems and building clean, maintainable applications.",
   links: [
     { label: "GitHub", href: "https://github.com/LucasTaborda99" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/lucas-taborda-dev/" },
@@ -17,67 +16,102 @@ export const experiences = [
     company: "Grupo Fertipar",
     period: "Sep 2022 - Present",
     description:
-      "Develop RESTful APIs and microservices in Java with Spring, plus front-end work in React and mobile apps in Flutter. Work with Docker and Kubernetes, and use Git and GitLab for version control.",
-    stack: ["Java", "Spring Boot", "React", "Flutter", "Docker", "Kubernetes", "PL/SQL"],
+      "Develop and maintain RESTful APIs and microservices using Java and Spring Boot.\n\nContribute to front-end development with Next.js and mobile application development with Flutter.\n\nWork with containerization and orchestration technologies, including Docker, Kubernetes, ArgoCD and Longhorn, as well as database management using PL/SQL. Use GitLab for version control, CI/CD and collaborative development.",
+    stack: [
+      "Java",
+      "Spring Boot",
+      "React",
+      "Next.js",
+      "Flutter",
+      "Docker",
+      "Kubernetes",
+      "PL/SQL",
+    ],
   },
   {
     role: "Intern - Analysis",
     company: "Go On Associated",
     period: "Jan 2022 - Sep 2022",
     description:
-      "Followed improvement actions with customers and the technology team, supported software development, fed the Oracle database and worked with JD Edwards and Oracle Orchestrator.",
-    stack: ["SQL", "Oracle", "Python", "Groovy", "C#"],
+      "Supported process improvement initiatives alongside clients and the technology team.\n\nAssisted with software development, Oracle database management, and business system operations using JD Edwards and Oracle Orchestrator.",
+    stack: [
+      "Oracle Database",
+      "JD Edwards",
+      "Oracle Orchestrator",
+    ],
   },
 ];
 
 export const projects = [
   {
-    title: "Stock Analysis API with AI",
+    title: "Food Ordering System (In Progress)",
     description:
-      "Backend that fetches real-time Brazilian stock prices from the BRAPI API and asks an AI model (Mistral, via OpenRouter) for a text analysis and risk rating. Documented with Swagger.",
-    stack: ["Java 17", "Spring Boot", "MySQL", "JUnit", "Mockito", "MapStruct"],
-    repo: "https://lnkd.in/dkAegBKb",
+      "A microservices-based food ordering system developed while following a Udemy course, focusing on enterprise-level software architecture and distributed systems.\n\nExploring concepts such as Domain-Driven Design (DDD), Clean Architecture, Hexagonal Architecture, SAGA, Outbox, CQRS, and event-driven communication with Apache Kafka.",
+    stack: [
+      "Java 17",
+      "Spring Boot",
+      "PostgreSQL",
+      "Docker",
+      "Apache Kafka",
+      "Kubernetes",
+      "Microservices",
+    ],
+    repo: "https://github.com/LucasTaborda99/food-ordering-system",
     demo: "",
   },
   {
-    title: "Employee Registration",
+    title: "Stock Analysis API with AI",
     description:
-      "University project: an employee registration system built with the MERN stack (MongoDB, Express, React and Node.js).",
-    stack: ["MongoDB", "Express", "React", "Node.js"],
-    repo: "https://github.com/LucasTaborda99",
+      "Backend application that fetches real-time Brazilian stock market data from the BRAPI API and uses an AI model (Mistral via OpenRouter) to generate financial analysis and risk assessments.\n\nIncludes RESTful endpoints documented with Swagger.",
+    stack: [
+      "Java 17",
+      "Spring Boot",
+      "MySQL",
+      "JUnit",
+      "Mockito",
+      "MapStruct",
+    ],
+    repo: "https://github.com/LucasTaborda99/investimentos",
     demo: "",
   },
 ];
 
 export const posts = [
   {
-    title: "DDD basics: Ubiquitous Language and Value Objects",
-    date: "2026-12-12",
-    summary: "Two of the first Domain-Driven Design ideas I’m learning: speaking the business’s language in code, and modeling small concepts as immutable objects.",
+    title: "Understanding DDD: Ubiquitous Language and Value Objects",
+    date: "2026-11-11",
+    readTime: "5 min read",
+    summary:
+      "Two DDD concepts I'm learning: using the business language in code and creating objects that represent real concepts.",
     href: "/blog/ddd-ubiquitous-language-value-objects",
   },
   {
-    title: "Finished my Kubernetes training",
-    date: "2026-08-24",
-    summary: "What I learned about container management and orchestration with my team at Grupo Fertipar.",
-    href: "https://www.linkedin.com/feed/update/urn:li:activity:7497655522221957120/",
-  },
-  {
-    title: "Postgraduate degree in AI and Data Science",
-    date: "2026-06-19",
-    summary: "Finishing my postgraduate degree at UniCuritiba and what comes next.",
-    href: "https://www.linkedin.com/feed/update/urn:li:activity:7473800447170887682/",
-  },
-  {
-    title: "Backend project with Java, Spring Boot and AI",
-    date: "2025-06-18",
-    summary: "How I integrated real stock market data with automated AI analysis.",
-    href: "https://www.linkedin.com/feed/update/urn:li:activity:7341182085488869378/",
+    title: "What I learned from my Kubernetes training",
+    date: "2026-09-10",
+    readTime: "4 min read",
+    summary:
+      "Some things I learned about Docker, Kubernetes and how to manage containerized applications.",
+    href: "/blog/finished-kubernetes-training",
   },
 ];
 
 export const courses = [
-  { title: "Postgraduate: Artificial Intelligence and Data Science", school: "UniCuritiba", year: "2025 - 2026", href: "" },
-  { title: "Kubernetes training", school: "Ambiente Livre", year: "2026", href: "" },
-  { title: "Technology in Analysis and Systems Development", school: "UniCesumar", year: "2021 - 2024", href: "" },
+  {
+    title: "Postgraduate: Artificial Intelligence and Data Science",
+    school: "UniCuritiba",
+    year: "2025 - 2026",
+    href: "",
+  },
+  {
+    title: "Kubernetes training",
+    school: "Ambiente Livre",
+    year: "2026",
+    href: "",
+  },
+  {
+    title: "Technology in Analysis and Systems Development",
+    school: "UniCesumar",
+    year: "2021 - 2024",
+    href: "",
+  },
 ];
