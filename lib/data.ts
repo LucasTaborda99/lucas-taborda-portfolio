@@ -97,15 +97,15 @@ export const posts = [
 
 export const courses = [
   {
-    title: "Postgraduate: Artificial Intelligence and Data Science",
-    school: "UniCuritiba",
-    year: "2025 - 2026",
-    href: "",
-  },
-  {
     title: "Kubernetes training",
     school: "Ambiente Livre",
     year: "2026",
+    href: "",
+  },
+  {
+    title: "Postgraduate: Artificial Intelligence and Data Science",
+    school: "UniCuritiba",
+    year: "2025 - 2026",
     href: "",
   },
   {
