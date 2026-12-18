@@ -78,6 +78,14 @@ export const projects = [
 
 export const posts = [
   {
+    title: "Unit Testing and GitLab CI/CD: Catching Bugs Before Deployment",
+    date: "2026-12-18",
+    readTime: "3 min read",
+    summary:
+      "How I integrated JUnit and Mockito tests into a GitLab CI/CD pipeline and verified that they could catch regressions before deployment.",
+    href: "/blog/unit-testing-gitlab-ci-cd",
+  },
+  {
     title: "Understanding DDD: Ubiquitous Language and Value Objects",
     date: "2026-11-11",
     readTime: "5 min read",
